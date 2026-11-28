@@ -33,7 +33,7 @@
   #v(1cm)
   #text(size: 11pt)[
     A comprehensive geometry package built on CeTZ\
-    Version 0.1.5\
+    Version 0.3.0\
     Nathan Scheinmann
   ]
 ]
