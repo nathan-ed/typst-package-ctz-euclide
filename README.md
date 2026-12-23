@@ -1,6 +1,6 @@
 # ctz-euclide
 
-[![ctz-euclide on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.3.0-239dad?labelColor=eee)](https://typst.app/universe/package/ctz-euclide)
+[![ctz-euclide on Typst Universe](https://img.shields.io/badge/Typst_Universe-v._0.3.1-239dad?labelColor=eee)](https://typst.app/universe/package/ctz-euclide)
 [![Full package manual as PDF](https://img.shields.io/badge/Manual-pdf-333333?labelColor=eee)](https://github.com/nathan-ed/typst-package-ctz-euclide/blob/1f5fc934ab565f1d15bc9df28114515872c52af3/docs/manual.pdf)
 [![Distributed under the MIT license](https://img.shields.io/badge/License-MIT-333333?labelColor=eee)](LICENSE)
 
@@ -25,6 +25,11 @@ This package is **by no means definitive**. Improvements and features are planne
 - [CeTZ](https://typst.app/universe/package/cetz) v0.5.2
 
 ## Changelog
+
+### [0.3.1] - 2026-12-22
+
+#### Changed
+- Separated canvas state and geometric constructions into internal modules. The public drawing API and support for Typst 0.14 are unchanged.
 
 ### 0.3.0 - 2026-08-19
 
@@ -228,7 +233,7 @@ Contributions, bug reports, feature requests, and feedback are warmly welcomed! 
 ## Quick Start
 
 ```typst
-#import "@preview/ctz-euclide:0.3.0": *
+#import "@preview/ctz-euclide:0.3.1": *
 
 #ctz-canvas({
   import cetz.draw: *
@@ -279,71 +284,101 @@ Naming notes:
 ### Point Definition
 
 ```typst
-// Define points
-ctz-def-points(A: (0, 0), B: (3, 0), C: (1.5, 2.5))
+#import "@preview/ctz-euclide:0.3.1": *
+#ctz-canvas({
+  ctz-init()
+  // Define points
+  ctz-def-points(A: (0, 0), B: (3, 0), C: (1.5, 2.5))
+})
 ```
 
 ### Transformations
 
 ```typst
-// Rotation
-ctz-def-rotation("B", "A", "O", 60)  // Rotate A around O by 60°
+#import "@preview/ctz-euclide:0.3.1": *
+#ctz-canvas({
+  ctz-init()
+  ctz-def-points(A: (1, 1), O: (0, 0), P: (0, 1), Q: (1, 1))
+  // Rotation
+  ctz-def-rotation("B", "A", "O", 60)  // Rotate A around O by 60°
 
-// Reflection
-ctz-def-reflect("C", "A", "P", "Q")  // Reflect A across line PQ
+  // Reflection
+  ctz-def-reflect("C", "A", "P", "Q")  // Reflect A across line PQ
 
-// Translation
-ctz-def-translate("D", "A", (2, 3))  // Translate A by vector (2, 3)
+  // Translation
+  ctz-def-translate("D", "A", (2, 3))  // Translate A by vector (2, 3)
+})
 ```
 
 ### Intersections
 
 ```typst
-// Line-line intersection
-ctz-def-ll("E", ("A", "B"), ("C", "D"))
+#import "@preview/ctz-euclide:0.3.1": *
+#ctz-canvas({
+  ctz-init()
+  ctz-def-points(A: (0, 0), B: (5, 0), C: (2, 3), D: (1, -1))
+  ctz-def-points(O: (2, 0), P: (3, 0), O1: (2, 0), P1: (4, 0), O2: (4, 0), P2: (6, 0))
+  // Line-line intersection
+  ctz-def-ll("E", ("A", "B"), ("C", "D"))
 
-// Line-circle intersection
-ctz-def-lc(("F", "G"), ("A", "B"), ("O", "P"))
+  // Line-circle intersection
+  ctz-def-lc(("F", "G"), ("A", "B"), ("O", "P"))
 
-// Circle-circle intersection
-ctz-def-cc(("H", "I"), ("O1", "P1"), ("O2", "P2"))
+  // Circle-circle intersection
+  ctz-def-cc(("H", "I"), ("O1", "P1"), ("O2", "P2"))
+})
 ```
 
 ### Triangle Centers
 
 ```typst
-// Centroid
-ctz-def-centroid("G", "A", "B", "C")
+#import "@preview/ctz-euclide:0.3.1": *
+#ctz-canvas({
+  ctz-init()
+  ctz-def-points(A: (0, 0), B: (5, 0), C: (2, 3), D: (1, -1))
+  // Centroid
+  ctz-def-centroid("G", "A", "B", "C")
 
-// Circumcenter
-ctz-def-circumcenter("O", "A", "B", "C")
+  // Circumcenter
+  ctz-def-circumcenter("O", "A", "B", "C")
 
-// Incenter
-ctz-def-incenter("I", "A", "B", "C")
+  // Incenter
+  ctz-def-incenter("I", "A", "B", "C")
 
-// Orthocenter
-ctz-def-orthocenter("H", "A", "B", "C")
+  // Orthocenter
+  ctz-def-orthocenter("H", "A", "B", "C")
+})
 ```
 
 ### Drawing
 
 ```typst
-// Draw points
-ctz-draw-points("A", "B", "C")
+#import "@preview/ctz-euclide:0.3.1": *
+#ctz-canvas({
+  ctz-init()
+  ctz-def-points(A: (0, 0), B: (5, 0), C: (2, 3), D: (1, -1))
+  // Draw points
+  ctz-draw-points("A", "B", "C")
 
-// Add labels
-ctz-draw-labels("A", "B", "C",
-  A: "below left", B: "below right", C: "above")
+  // Add labels
+  ctz-draw-labels("A", "B", "C",
+    A: "below left", B: "below right", C: "above")
 
-// Mark angles
-ctz-draw-angle("B", "A", "C", label: $alpha$, radius: 0.6)
+  // Mark angles
+  ctz-draw-angle("B", "A", "C", label: $alpha$, radius: 0.6)
+})
 ```
 
 ### Paths and Arrows
 
 ```typst
-// TikZ-like per-segment tips
-ctz-draw-path("A--B->C|-|D", stroke: black)
+#import "@preview/ctz-euclide:0.3.1": *
+#ctz-canvas({
+  ctz-init()
+  ctz-def-points(A: (0, 0), B: (5, 0), C: (2, 3), D: (1, -1))
+  // TikZ-like per-segment tips
+  ctz-draw-path("A--B->C|-|D", stroke: black)
+})
 ```
 
 Supported connectors: `--`, `->`, `<-`, `<->`, `|-|`, `|->`, `<-|`.
@@ -354,7 +389,12 @@ You can customize point appearance with `point-style` and `point-color`, or disa
 ### Segment Measurements
 
 ```typst
-ctz-draw-measure-segment("A", "B", label: $5$, offset: 0.3, side: "left")
+#import "@preview/ctz-euclide:0.3.1": *
+#ctz-canvas({
+  ctz-init()
+  ctz-def-points(A: (0, 0), B: (5, 0), C: (2, 3), D: (1, -1))
+  ctz-draw-measure-segment("A", "B", label: $5$, offset: 0.3, side: "left")
+})
 ```
 
 ## Advanced Features

@@ -1,4 +1,4 @@
-#import "@preview/ctz-euclide:0.3.0": *
+#import "@preview/ctz-euclide:0.3.1": *
 #import "helpers.typ": *
 
 // ==============================================================================
@@ -33,7 +33,7 @@
   #v(1cm)
   #text(size: 11pt)[
     A comprehensive geometry package built on CeTZ\
-    Version 0.3.0\
+    Version 0.3.1\
     Nathan Scheinmann
   ]
 ]

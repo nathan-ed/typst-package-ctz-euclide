@@ -1,6 +1,6 @@
 [package]
 name = "ctz-euclide"
-version = "0.3.0"
+version = "0.3.1"
 entrypoint = "src/lib.typ"
 authors = ["Nathan Scheinmann"]
 license = "MIT"
@@ -11,3 +11,6 @@ categories = ["visualization", "utility"]
 disciplines = ["mathematics", "education"]
 compiler = "0.14.0"
 exclude = ["gallery"]
+
+[tool.package-check.lints]
+"src/kebab-case" = { allow.matches = ["_.*"] }
