@@ -19,7 +19,11 @@ Under the hood, `ctz-init()` installs a coordinate resolver that translates `"A"
 Control the size of your figures using CeTZ's `length` parameter:
 
 ```typst
-#ctz-canvas(length: 0.8cm, { ... })
+#ctz-canvas(length: 0.8cm, {
+  ctz-init()
+  ctz-def-points(A: (0, 0), B: (3, 1))
+  ctz-draw(segment: ("A", "B"))
+})
 ```
 
 This scales everything proportionally, including stroke widths. Typical values:

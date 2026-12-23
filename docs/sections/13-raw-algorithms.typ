@@ -43,7 +43,7 @@ dictionary (call entries with the parenthesized form):
 ```typst
 #let d = (ctz-algorithms.dist)((0, 0, 0), (3, 4, 0))   // 5
 #let s = (ctz-algorithms.slope-angle)((0, 0), (1, 1))  // 45
-#let I = (ctz-algorithms.incenter)(A, B, C)
+#let I = (ctz-algorithms.incenter)((0, 0), (3, 0), (0, 4))
 ```
 
 == Axes and Guide Lines
